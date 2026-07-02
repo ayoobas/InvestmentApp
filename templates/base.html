@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}InvApp — Investment Platform{% endblock %}</title>
+    <meta name="description" content="A premium investment management platform.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="d-flex" style="min-height:100vh;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar d-none d-md-flex flex-column" id="mainSidebar">
+        <span class="sidebar-brand"><i class="bi bi-currency-pound me-1"></i>InvApp</span>
+        <nav class="flex-grow-1">
+            <ul class="nav flex-column">
+                <li>
+                    <a href="{% url 'frontend_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_dashboard' %}active{% endif %}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'frontend_invest' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_invest' %}active{% endif %}">
+                        <i class="bi bi-cash-coin"></i> Investments
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'frontend_dividends' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_dividends' %}active{% endif %}">
+                        <i class="bi bi-bank"></i> Dividends
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'frontend_profile' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_profile' %}active{% endif %}">
+                        <i class="bi bi-person-circle"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <button onclick="handleLogout()" class="btn btn-primary w-100" id="logoutBtn">
+            <i class="bi bi-box-arrow-left me-2"></i>Logout
+        </button>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-grow-1 d-flex flex-column" style="min-width:0;">
+
+        <!-- Top Navbar -->
+        <nav class="navbar sticky-top">
+            <div class="container-fluid">
+                <button class="btn btn-sm d-md-none me-2" style="background:transparent;border:none;" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list text-gold fs-3"></i>
+                </button>
+                <span class="navbar-brand-text d-md-none"><i class="bi bi-currency-pound me-1"></i>InvApp</span>
+                <div class="d-flex ms-auto align-items-center gap-3">
+                    <i class="bi bi-bell fs-5 text-gold"></i>
+                    <span class="nav-investor-name d-none d-sm-inline">{{ request.user.name }}</span>
+                    <i class="bi bi-person-circle fs-4 text-gold"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Offcanvas Sidebar -->
+        <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="mobileMenu" style="background-color: var(--sidebar-color); border-right: 1px solid var(--border-color);">
+            <div class="offcanvas-header">
+                <span class="auth-logo fs-4"><i class="bi bi-currency-pound me-1"></i>InvApp</span>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="nav flex-column">
+                    <li><a href="{% url 'frontend_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_dashboard' %}active{% endif %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                    <li><a href="{% url 'frontend_invest' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_invest' %}active{% endif %}"><i class="bi bi-cash-coin me-2"></i>Investments</a></li>
+                    <li><a href="{% url 'frontend_dividends' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_dividends' %}active{% endif %}"><i class="bi bi-bank me-2"></i>Dividends</a></li>
+                    <li><a href="{% url 'frontend_profile' %}" class="nav-link {% if request.resolver_match.url_name == 'frontend_profile' %}active{% endif %}"><i class="bi bi-person-circle me-2"></i>Profile</a></li>
+                    <li><a href="#" class="nav-link" onclick="handleLogout()"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <main class="flex-grow-1 p-3 p-md-4">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

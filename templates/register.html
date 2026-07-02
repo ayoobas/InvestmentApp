@@ -1,0 +1,118 @@
+{% extends 'base_auth.html' %}
+{% block title %}Register — InvApp{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="max-width:700px;">
+    <div class="text-center mb-4">
+        <div class="auth-logo mb-2"><i class="bi bi-currency-pound me-1"></i>InvApp</div>
+        <p class="text-secondary">Create your investor account to get started</p>
+    </div>
+
+    <div class="card p-4">
+        <form id="registerForm" novalidate>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+                        <label for="name">Full Name</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                        <label for="email">Email Address</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="number" class="form-control" id="age" placeholder="Age" min="18" max="100" required>
+                        <label for="age">Age</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select" id="gender" required>
+                            <option value="" disabled selected>Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <label for="gender">Gender</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="tel" class="form-control" id="phone_number" placeholder="Phone" required>
+                        <label for="phone_number">Phone Number</label>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="address" placeholder="Address" required>
+                        <label for="address">Residential Address</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="bank_account" placeholder="Bank Account" required>
+                        <label for="bank_account">Bank Account Number</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="password" placeholder="Password" required>
+                        <label for="password">Password</label>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-secondary small">Passport Photo (Optional)</label>
+                    <input type="file" class="form-control" id="passport" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 mt-4" id="regBtn">
+                <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+        </form>
+        <hr class="my-3">
+        <div class="text-center">
+            <span class="text-secondary small">Already have an account? </span>
+            <a href="{% url 'frontend_login' %}" class="text-gold text-decoration-none fw-bold small">Login here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('regBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+
+    const formData = new FormData();
+    formData.append('name', document.getElementById('name').value);
+    formData.append('email', document.getElementById('email').value);
+    formData.append('age', document.getElementById('age').value);
+    formData.append('gender', document.getElementById('gender').value);
+    formData.append('phone_number', document.getElementById('phone_number').value);
+    formData.append('address', document.getElementById('address').value);
+    formData.append('bank_account', document.getElementById('bank_account').value);
+    formData.append('password', document.getElementById('password').value);
+
+    const passportFile = document.getElementById('passport').files[0];
+    if (passportFile) formData.append('passport', passportFile);
+
+    const res = await fetchAPI('/api/register/', 'POST', formData, true);
+    if (res.ok) {
+        showToast('Account created! Redirecting to login...', 'success');
+        setTimeout(() => window.location.href = "{% url 'frontend_login' %}", 1500);
+    } else {
+        showToast(res.data.error || 'Registration failed. Please check your details.', 'danger');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-person-plus me-2"></i>Create Account';
+    }
+});
+</script>
+{% endblock %}

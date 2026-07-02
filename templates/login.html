@@ -1,0 +1,57 @@
+{% extends 'base_auth.html' %}
+{% block title %}Login — InvApp{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <div class="text-center mb-4">
+        <div class="auth-logo mb-2"><i class="bi bi-currency-pound me-1"></i>InvApp</div>
+        <p class="text-secondary">Sign in to your investment account</p>
+    </div>
+
+    <div class="card p-4">
+        <form id="loginForm" novalidate>
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                <label for="email"><i class="bi bi-envelope me-1"></i> Email address</label>
+            </div>
+            <div class="form-floating mb-4">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                <label for="password"><i class="bi bi-lock me-1"></i> Password</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2" id="loginBtn">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+            </button>
+        </form>
+        <hr class="my-3">
+        <div class="text-center">
+            <span class="text-secondary small">Don't have an account? </span>
+            <a href="{% url 'frontend_register' %}" class="text-gold text-decoration-none fw-bold small">Register here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+
+    const res = await fetchAPI('/api/login/', 'POST', {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+    });
+
+    if (res.ok) {
+        showToast('Login successful! Redirecting...', 'success');
+        setTimeout(() => window.location.href = "{% url 'frontend_dashboard' %}", 900);
+    } else {
+        showToast(res.data.error || 'Invalid credentials. Please try again.', 'danger');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Login';
+    }
+});
+</script>
+{% endblock %}

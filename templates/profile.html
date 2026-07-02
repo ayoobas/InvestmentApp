@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Profile — InvApp{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">My Profile</h2>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <div class="avatar-circle mb-3">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <h4 id="profName" class="mb-1">Loading...</h4>
+            <p class="text-secondary mb-2" id="profEmail">—</p>
+            <span class="badge bg-success">Active Investor</span>
+            <hr>
+            <p class="small text-secondary mb-0">Member since</p>
+            <p class="text-gold fw-bold mb-0" id="profDate">—</p>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card p-4 h-100">
+            <h5 class="text-gold mb-4">Personal & Account Details</h5>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="text-secondary small d-block">Age</label>
+                    <p class="fw-bold mb-0" id="profAge">—</p>
+                </div>
+                <div class="col-sm-6">
+                    <label class="text-secondary small d-block">Gender</label>
+                    <p class="fw-bold mb-0" id="profGender">—</p>
+                </div>
+                <div class="col-sm-6">
+                    <label class="text-secondary small d-block">Phone Number</label>
+                    <p class="fw-bold mb-0" id="profPhone">—</p>
+                </div>
+                <div class="col-sm-6">
+                    <label class="text-secondary small d-block">Bank Account</label>
+                    <p class="fw-bold mb-0" id="profBank">—</p>
+                </div>
+                <div class="col-12">
+                    <label class="text-secondary small d-block">Residential Address</label>
+                    <p class="fw-bold mb-0" id="profAddress">—</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div id="passportContainer" class="d-none">
+                <h6 class="text-secondary mb-2">Passport Photo</h6>
+                <img id="profPassport" src="" alt="Passport" class="rounded"
+                     style="max-height:140px; border:2px solid var(--border-color);">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const res = await fetchAPI('/api/profile/');
+    if (res.ok) {
+        const d = res.data;
+        document.getElementById('profName').innerText = d.name || '—';
+        document.getElementById('profEmail').innerText = d.email || '—';
+        document.getElementById('profAge').innerText = d.age || '—';
+        document.getElementById('profGender').innerText = d.gender || '—';
+        document.getElementById('profPhone').innerText = d.phone_number || '—';
+        document.getElementById('profBank').innerText = d.bank_account || '—';
+        document.getElementById('profAddress').innerText = d.address || '—';
+        document.getElementById('profDate').innerText = d.date_registered ? new Date(d.date_registered).toLocaleDateString('en-GB', {year:'numeric', month:'long', day:'numeric'}) : '—';
+
+        if (d.passport_url) {
+            document.getElementById('passportContainer').classList.remove('d-none');
+            document.getElementById('profPassport').src = d.passport_url;
+        }
+    } else {
+        showToast('Could not load profile. Please try again.', 'danger');
+    }
+});
+</script>
+{% endblock %}

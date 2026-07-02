@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+:root {
+    --bg-color: #0b2e13;
+    --card-color: #123524;
+    --navbar-color: #14532d;
+    --sidebar-color: #0f3d20;
+    --btn-color: #1b5e20;
+    --btn-hover: #2e7d32;
+    --text-primary: #FFD700;
+    --text-secondary: #9ab39f;
+    --text-white: #ffffff;
+    --border-color: #1e5c30;
+    --border-radius: 14px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.35);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+h6 { font-weight: 600; }
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    background-color: var(--sidebar-color);
+    width: 240px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+    flex-shrink: 0;
+    padding: 1.5rem 1rem !important;
+}
+
+.sidebar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    padding: 0.5rem 0 1.5rem;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.sidebar .nav-link {
+    color: var(--text-secondary);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.25s ease;
+    font-size: 0.9rem;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 215, 0, 0.08);
+    color: var(--text-primary);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--btn-color);
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.sidebar-divider {
+    border-top: 1px solid var(--border-color);
+    margin: 1rem 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: var(--navbar-color) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    padding: 0.75rem 1.5rem !important;
+}
+
+.navbar-brand-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.nav-investor-name {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-white);
+    box-shadow: var(--shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+}
+
+/* Stat icon */
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon i {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+    background-color: var(--btn-color);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: background-color 0.25s, transform 0.15s;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--btn-hover);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: rgba(255,255,255,0.08);
+    color: var(--text-white);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: var(--text-white);
+}
+
+/* ===== FORMS ===== */
+.form-control,
+.form-select {
+    background-color: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(255,255,255,0.07);
+    border-color: var(--text-primary);
+    color: var(--text-white);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-floating > label {
+    color: var(--text-secondary);
+    padding-left: 1rem;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--text-primary);
+    opacity: 1;
+}
+
+.form-select option {
+    background-color: var(--card-color);
+    color: var(--text-white);
+}
+
+/* ===== TABLES ===== */
+.table {
+    color: var(--text-white);
+    --bs-table-color: var(--text-white);
+    --bs-table-striped-color: var(--text-white);
+    --bs-table-hover-color: var(--text-primary);
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255,255,255,0.025);
+    --bs-table-hover-bg: rgba(255, 215, 0, 0.06);
+    --bs-table-border-color: var(--border-color);
+}
+
+.table thead th {
+    border-bottom-color: var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    padding-bottom: 0.75rem;
+}
+
+/* ===== PROGRESS ===== */
+.progress {
+    background-color: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    height: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #1b5e20, var(--text-primary));
+    border-radius: 100px;
+    font-size: 0;
+}
+
+/* ===== BADGE ===== */
+.badge {
+    font-weight: 600;
+    padding: 0.45em 0.85em;
+    letter-spacing: 0.02em;
+}
+
+/* ===== UTILITY ===== */
+.text-gold {
+    color: var(--text-primary) !important;
+}
+
+.text-gold-light {
+    color: #F7E27C !important;
+}
+
+hr {
+    border-color: var(--border-color);
+    opacity: 1;
+}
+
+/* ===== AUTH PAGES (Login / Register) ===== */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: radial-gradient(ellipse at top left, #0f3d20 0%, #0b2e13 60%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-white);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border-color);
+}
+
+/* ===== PACKAGE CARDS ===== */
+.package-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.package-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--btn-color), var(--text-primary));
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+/* ===== PROFILE ===== */
+.avatar-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--btn-color), var(--btn-hover));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-hover);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 767px) {
+    .stat-icon { display: none; }
+}
