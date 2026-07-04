@@ -1,0 +1,125 @@
+{% extends 'staff_base.html' %}
+{% block title %}Staff Dashboard | InvApp{% endblock %}
+{% block content %}
+
+<!-- Welcome Banner -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Admin Dashboard <i class="bi bi-shield-check text-gold fs-4 ms-2"></i></h2>
+        <p class="text-secondary mb-0">Platform overview and general statistics.</p>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="text-secondary mb-1 small">Total Investors</p>
+                    <h3 class="text-gold mb-0 fw-bold" id="statInvestors">0</h3>
+                </div>
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="text-secondary mb-1 small">Active Investments</p>
+                    <h3 class="text-gold mb-0 fw-bold" id="statActiveInv">0</h3>
+                </div>
+                <div class="stat-icon"><i class="bi bi-activity"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="text-secondary mb-1 small">Amount Invested</p>
+                    <h3 class="text-gold mb-0 fw-bold" id="statTotalAmount">£0</h3>
+                </div>
+                <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="text-secondary mb-1 small">Maturing Soon (30d)</p>
+                    <h3 class="text-danger mb-0 fw-bold" id="statMaturing">0</h3>
+                </div>
+                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card p-5 text-center">
+            <h4 class="text-gold mb-3">Welcome to the Staff Portal</h4>
+            <p class="text-secondary mx-auto" style="max-width: 600px;">
+                As a staff member, you have read-only access to monitor all investor activities, investment progress, and portfolio summaries. Use the sidebar to seamlessly search for and analyze investors.
+            </p>
+            <div class="mt-4">
+                <a href="{% url 'staff_frontend_investors' %}" class="btn btn-primary px-4 py-2">
+                    <i class="bi bi-search me-2"></i>View All Investors
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // Fetch Staff Dashboard Stats
+    try {
+        const res = await fetch('/api/staff/dashboard/', {
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        if (res.ok) {
+            const data = await res.json();
+            document.getElementById('staffNavbarName').innerText = data.staff_name || 'Staff Member';
+            
+            animateCount('statInvestors', Number(data.total_investors), false);
+            animateCount('statActiveInv', Number(data.active_investments), false);
+            animateCount('statMaturing', Number(data.investments_maturing_soon), false);
+            animateCount('statTotalAmount', Number(data.total_amount_invested), true);
+        } else if (res.status === 403 || res.status === 401) {
+            window.location.href = '/staff/login/';
+        }
+    } catch (err) {
+        showToast('Error', 'Unable to fetch dashboard statistics.');
+    }
+});
+
+function animateCount(id, target, isCurrency) {
+    const el = document.getElementById(id);
+    const duration = 1000;
+    const step = target / (duration / 16);
+    let current = 0;
+    
+    if (target === 0) {
+        el.innerText = isCurrency ? '£0' : '0';
+        return;
+    }
+    
+    const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.innerText = (isCurrency ? '£' : '') + Math.round(current).toLocaleString();
+        if (current >= target) clearInterval(timer);
+    }, 16);
+}
+</script>
+{% endblock %}

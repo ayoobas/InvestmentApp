@@ -18,6 +18,7 @@ class InvestorManager(BaseUserManager):
 
 class Investor(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True)
+    username = models.CharField(max_length=150, unique=True, null=True, blank=True)
     name = models.CharField(max_length=255)
     age = models.IntegerField(null=True, blank=True)
     gender = models.CharField(max_length=10, blank=True)

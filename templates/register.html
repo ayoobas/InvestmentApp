@@ -11,16 +11,22 @@
     <div class="card p-4">
         <form id="registerForm" novalidate>
             <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-floating">
                         <input type="text" class="form-control" id="name" placeholder="Full Name" required>
                         <label for="name">Full Name</label>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="email" placeholder="Email" required>
                         <label for="email">Email Address</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="username" placeholder="Username" required>
+                        <label for="username">Username</label>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -94,6 +100,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
     const formData = new FormData();
     formData.append('name', document.getElementById('name').value);
     formData.append('email', document.getElementById('email').value);
+    formData.append('username', document.getElementById('username').value);
     formData.append('age', document.getElementById('age').value);
     formData.append('gender', document.getElementById('gender').value);
     formData.append('phone_number', document.getElementById('phone_number').value);

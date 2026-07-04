@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'accounts',
     'investments',
     'api',
+    'import_export',
+
 ]
 
 MIDDLEWARE = [

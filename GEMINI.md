@@ -849,3 +849,159 @@ The application should resemble a modern fintech investment platform with:
 - Clear investment summaries and statistics
 - Intuitive navigation with a left sidebar and top navbar showing the logged-in investor's name
 ```
+
+## Staff Module
+
+### Staff Login
+
+Only authenticated staff members can access the Investor Dashboard.
+
+**Login Fields**
+
+- Username
+- Password
+
+After successful login, redirect to **Staff Dashboard**.
+
+---
+
+## Staff Dashboard
+
+The Staff Dashboard provides an overview of all registered investors and their investments.
+
+### Dashboard Statistics
+
+Display summary cards:
+
+- Total Investors
+- Total Active Investments
+- Total Amount Invested
+- Investments Maturing Soon
+
+---
+
+## Investor List
+
+Display all investors in a Bootstrap responsive table.
+
+| Name | Phone | Investment Package | Amount Invested | Investment Period | Maturity Date | Status | Action |
+|------|-------|--------------------|-----------------|-------------------|---------------|--------|--------|
+| John Doe | +44xxxx | Gold | £3000 | 12 Months | 01/06/2027 | Active | View |
+
+Each row contains a **View** button.
+
+---
+
+## Investor Details
+
+When a staff member clicks **View**, display:
+
+### Personal Information
+
+- Full Name
+- Phone Number
+- Email
+- Address
+
+### Investment Information
+
+- Investment Package
+- Amount Invested
+- ROI (30%)
+- Expected Profit
+- Total at Maturity
+- Investment Date
+- Investment Period
+- Maturity Date
+- Investment Status
+
+---
+
+## Staff Permissions
+
+Staff members can:
+
+- Login
+- View all investors
+- View investor details
+- View investment amounts
+- View investment period
+- View maturity date
+- Search investors
+- Filter investors by investment package or status
+
+Staff members **cannot**:
+
+- Register investors
+- Edit investor information
+- Delete investors
+- Create investments
+- Pay dividends
+- Access Django Admin
+
+---
+
+## Staff Navigation
+
+### Sidebar
+
+- Dashboard
+- Investors
+- Logout
+
+### Top Navbar
+
+Display:
+
+- Logged-in Staff Name
+- Notifications
+- Logout
+
+---
+
+## Backend
+
+### Authentication
+
+Use Django Authentication for staff users.
+
+Protect all staff pages using:
+
+```python
+@login_required
+@staff_member_required
+```
+
+or manually verify:
+
+```python
+if not request.user.is_staff:
+    return redirect("staff_login")
+```
+
+---
+
+## Staff URLs
+
+```text
+/staff/login/
+/staff/dashboard/
+/staff/investors/
+/staff/investor/<id>/
+/staff/logout/
+```
+
+---
+
+## Dashboard Goal
+
+Create a secure, responsive staff dashboard where authorized staff can log in and monitor all investors, including:
+
+- Investor Name
+- Investment Package
+- Amount Invested
+- Investment Period
+- Maturity Date
+- Investment Status
+
+using a modern Bootstrap interface with a dark green theme and yellow accents.

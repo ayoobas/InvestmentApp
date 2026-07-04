@@ -11,4 +11,11 @@ urlpatterns = [
     path('profile/', views.profile, name='profile'),
     path('pay-dividend/', views.pay_dividend, name='pay_dividend'),
     path('dividends/', views.dividends, name='dividends'),
+    
+    # Staff Endpoints
+    path('staff/login/', views.staff_login_view, name='staff_login'),
+    path('staff/logout/', views.staff_logout_view, name='staff_logout'),
+    path('staff/dashboard/', views.staff_dashboard, name='staff_dashboard'),
+    path('staff/investors/', views.staff_investors_list, name='staff_investors'),
+    path('staff/investor/<int:pk>/', views.staff_investor_detail, name='staff_investor_detail'),
 ]
