@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Registration | InvApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        .auth-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <div class="text-center mb-4">
+        <h2 class="auth-logo"><i class="bi bi-shield-plus me-2"></i>Staff Portal</h2>
+        <p class="text-secondary">Register a new authorized personnel account</p>
+    </div>
+
+    <form id="staffRegisterForm">
+        <div id="registerError" class="alert alert-danger d-none" role="alert"></div>
+        
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+            <label for="name">Full Name</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+            <label for="email">Email Address</label>
+        </div>
+        
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="username" placeholder="Username" required>
+            <label for="username">Username</label>
+        </div>
+        
+        <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" placeholder="Password" required>
+            <label for="password">Password</label>
+        </div>
+
+        <div class="form-floating mb-4">
+            <input type="password" class="form-control" id="access_code" placeholder="Access Code" required>
+            <label for="access_code">Registration Access Code</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center" id="registerBtn">
+            <span class="spinner-border spinner-border-sm d-none me-2" role="status" id="registerSpinner"></span>
+            <span id="registerText">Create Staff Account</span>
+        </button>
+    </form>
+    <hr class="my-4 border-secondary">
+    <div class="text-center">
+        <span class="text-secondary small">Already have an account? </span>
+        <a href="{% url 'staff_frontend_login' %}" class="text-gold text-decoration-none fw-bold small">Log in here</a>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+<script>
+document.getElementById('staffRegisterForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('registerBtn');
+    const spinner = document.getElementById('registerSpinner');
+    const text = document.getElementById('registerText');
+    const errorAlert = document.getElementById('registerError');
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const access_code = document.getElementById('access_code').value;
+
+    btn.disabled = true;
+    spinner.classList.remove('d-none');
+    text.innerText = 'Registering...';
+    errorAlert.classList.add('d-none');
+
+    try {
+        const res = await fetch('/api/staff/register/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, email, username, password, access_code })
+        });
+        
+        const data = await res.json();
+        if (res.ok) {
+            showToast('Registration successful! Redirecting to login...', 'success');
+            setTimeout(() => {
+                window.location.href = "{% url 'staff_frontend_login' %}";
+            }, 1000);
+        } else {
+            errorAlert.innerText = data.error || 'Registration failed.';
+            errorAlert.classList.remove('d-none');
+        }
+    } catch (err) {
+        errorAlert.innerText = 'Network error. Please try again.';
+        errorAlert.classList.remove('d-none');
+    } finally {
+        if (!errorAlert.classList.contains('d-none')) {
+            btn.disabled = false;
+            spinner.classList.add('d-none');
+            text.innerText = 'Create Staff Account';
+        }
+    }
+});
+</script>
+</body>
+</html>

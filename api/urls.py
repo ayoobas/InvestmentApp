@@ -13,6 +13,7 @@ urlpatterns = [
     path('dividends/', views.dividends, name='dividends'),
     
     # Staff Endpoints
+    path('staff/register/', views.staff_register_view, name='staff_register'),
     path('staff/login/', views.staff_login_view, name='staff_login'),
     path('staff/logout/', views.staff_logout_view, name='staff_logout'),
     path('staff/dashboard/', views.staff_dashboard, name='staff_dashboard'),

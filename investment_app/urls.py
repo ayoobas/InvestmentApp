@@ -17,6 +17,7 @@ urlpatterns = [
     path('profile/', TemplateView.as_view(template_name='profile.html'), name='frontend_profile'),
     
     # Staff Frontend Views
+    path('staff/register/', TemplateView.as_view(template_name='staff_register.html'), name='staff_frontend_register'),
     path('staff/login/', TemplateView.as_view(template_name='staff_login.html'), name='staff_frontend_login'),
     path('staff/dashboard/', TemplateView.as_view(template_name='staff_dashboard.html'), name='staff_frontend_dashboard'),
     path('staff/investors/', TemplateView.as_view(template_name='staff_investors.html'), name='staff_frontend_investors'),

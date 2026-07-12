@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from django.contrib.auth import authenticate, login, logout
-from django.db.models import Sum
+from django.db.models import Sum, Q
 from accounts.models import Investor
 from investments.models import InvestmentPackage, Investment, Dividend
 from datetime import timedelta
@@ -58,11 +58,11 @@ def login_view(request):
         return Response({'error': 'Username and password are required.'}, status=400)
         
     try:
-        user = Investor.objects.get(username=username)
+        user = Investor.objects.get(Q(username=username) | Q(email=username))
         if user.check_password(password) and not user.is_staff:
             login(request, user)
             return Response({'message': 'Login successful'})
-    except Investor.DoesNotExist:
+    except (Investor.DoesNotExist, Investor.MultipleObjectsReturned):
         pass
         
     return Response({'error': 'Invalid credentials'}, status=401)
@@ -196,6 +196,40 @@ def dividends(request):
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
+def staff_register_view(request):
+    data = request.data
+    email = data.get('email')
+    username = data.get('username')
+    password = data.get('password')
+    name = data.get('name')
+    access_code = data.get('access_code')
+    
+    if access_code != 'STAFF2026':
+        return Response({'error': 'Invalid access code.'}, status=403)
+        
+    if not email or not username or not password or not name:
+        return Response({'error': 'Email, username, password, and name are required.'}, status=400)
+        
+    if Investor.objects.filter(email=email).exists():
+        return Response({'error': 'User with this email already exists.'}, status=400)
+        
+    if Investor.objects.filter(username=username).exists():
+        return Response({'error': 'User with this username already exists.'}, status=400)
+
+    investor = Investor.objects.create_user(
+        email=email,
+        username=username,
+        password=password,
+        name=name,
+    )
+    investor.is_staff = True
+    investor.save()
+        
+    return Response({'message': 'Staff registration successful'}, status=201)
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
 def staff_login_view(request):
     username = request.data.get('username')
     password = request.data.get('password')
@@ -204,12 +238,12 @@ def staff_login_view(request):
         return Response({'error': 'Username and password are required.'}, status=400)
         
     try:
-        user = Investor.objects.get(username=username)
+        user = Investor.objects.get(Q(username=username) | Q(email=username))
         # Note: We must verify the user is a staff member.
         if user.check_password(password) and user.is_staff:
             login(request, user)
             return Response({'message': 'Staff login successful'})
-    except Investor.DoesNotExist:
+    except (Investor.DoesNotExist, Investor.MultipleObjectsReturned):
         pass
         
     return Response({'error': 'Invalid credentials or you are not an authorized staff member'}, status=401)
